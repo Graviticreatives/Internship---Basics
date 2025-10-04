@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Graviti Creatives</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta name="description" content="Start a project with Graviti Creatives. Fast, accessible web development.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">Graviti Creatives</a>
+      <nav class="nav">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#process">Process</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1>Start a Project</h1>
+      <p>Tell us about your idea. We’ll reply within 1–2 business days.</p>
+    </section>
+
+    <!-- Netlify form: built-in handling (no backend needed) -->
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      class="card form"
+      onsubmit="return validateContact(event)"
+      novalidate
+    >
+      <!-- Required for Netlify to identify the form -->
+      <input type="hidden" name="form-name" value="contact">
+
+      <!-- Honeypot (hidden from users) -->
+      <p class="visually-hidden">
+        <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
+      </p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" placeholder="Ama Mensah">
+          <small class="error" id="err-name" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" inputmode="email">
+          <small class="error" id="err-email" aria-live="polite"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Project brief</label>
+        <textarea id="message" name="message" required minlength="15" rows="6" placeholder="What are you trying to build? Goals, timeline, examples…"></textarea>
+        <small class="help">Min. 15 characters</small>
+        <small class="error" id="err-message" aria-live="polite"></small>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Send</button>
+        <p class="success" id="success" role="status" aria-live="polite" hidden>Thanks! Submitting…</p>
+      </div>
+    </form>
+
+    <section class="privacy">
+      <p><small>By submitting, you agree to our respectful use of your details to respond to this enquiry.</small></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© Graviti Creatives</small>
+      <nav class="nav">
+        <a href="#" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function setError(id, msg){
+      const el = document.getElementById(id);
+      el.textContent = msg || "";
+    }
+
+    function validateContact(e){
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+      let ok = true;
+
+      // reset errors
+      ['err-name','err-email','err-message'].forEach(id => setError(id, ""));
+      [name,email,message].forEach(i => i.classList.remove('invalid'));
+
+      if(!name.value.trim()){
+        setError('err-name','Please enter your name.');
+        name.classList.add('invalid'); ok = false;
+      }
+
+      if(!email.value.trim()){
+        setError('err-email','Please enter your email.');
+        email.classList.add('invalid'); ok = false;
+      }else if(!/^\S+@\S+\.\S+$/.test(email.value)){
+        setError('err-email','Please enter a valid email.');
+        email.classList.add('invalid'); ok = false;
+      }
+
+      if(message.value.trim().length < 15){
+        setError('err-message','Please provide at least 15 characters.');
+        message.classList.add('invalid'); ok = false;
+      }
+
+      if(!ok){ e.preventDefault(); return false; }
+
+      // UX: show instant feedback; let Netlify handle the actual submit
+      document.getElementById('success').hidden = false;
+      return true;
+    }
+  </script>
+</body>
+</html>
